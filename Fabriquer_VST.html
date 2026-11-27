@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon GitHub Boub-vst</title>
+<style>
+:root{color-scheme:light dark;--fond:#eef2fb;--texte:#141b34;--bouton:#2742c7;--sur:#fff}
+@media (prefers-color-scheme:dark){:root{--fond:#12172b;--texte:#e8ecfa;--bouton:#8da2ff;--sur:#0e1330}}
+body{margin:0;background:var(--fond);color:var(--texte);font:18px/1.5 "Segoe UI",sans-serif}
+main{max-width:32rem;margin:auto;padding:2rem 1.2rem}
+a{display:block;margin:.8rem 0;padding:1rem;border-radius:8px;background:var(--bouton);color:var(--sur);text-decoration:none;font-weight:600}
+a:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Boub-vst</h1>
+<p>D’abord, valide tes fichiers avec « Commit changes ». Ensuite, clique ici.</p>
+<a href="https://github.com/aboubacarboubafofana-cyber/Boub-vst/new/main?filename=.github%2Fworkflows%2Fbuild-vst.yml&amp;value=name%3A%20Build%20Boub%20VST3%0Aon%3A%20%5Bpush%2C%20workflow_dispatch%5D%0Ajobs%3A%0A%20%20build%3A%0A%20%20%20%20runs-on%3A%20windows-2022%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fcheckout%40v4%0A%20%20%20%20%20%20-%20run%3A%20cmake%20-S%20Boub%20-B%20build%0A%20%20%20%20%20%20-%20run%3A%20cmake%20--build%20build%20--config%20Release%20--parallel%204%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fupload-artifact%40v4%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20name%3A%20Boub-VST3-Windows%0A%20%20%20%20%20%20%20%20%20%20path%3A%20build%2F%2A_artefacts%2FRelease%2FVST3%0A">1. Ajouter le fichier de fabrication</a>
+<a href="https://github.com/aboubacarboubafofana-cyber/Boub-vst/actions">2. Voir la fabrication de mes VST</a>
+</main>
+</body>
+</html>

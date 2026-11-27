@@ -1,0 +1,15 @@
+name: Build Boub VST3 V2
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (Get-Content Boub/CMakeLists.txt) -replace '8\.0\.8','7.0.12' | Set-Content Boub/CMakeLists.txt
+      - run: cmake -S Boub -B build -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - run: cmake --build build --config Release --parallel 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Boub-VST3-V2
+          path: build/*_artefacts/Release/VST3

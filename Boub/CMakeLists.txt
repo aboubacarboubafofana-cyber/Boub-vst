@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.22)
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
+project(Boub VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.8 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(JUCE)
+function(boub target title code tpain)
+  juce_add_plugin(${target} PRODUCT_NAME "${title}" COMPANY_NAME "Boub"
+    PLUGIN_MANUFACTURER_CODE Boub PLUGIN_CODE ${code} FORMATS VST3)
+  target_sources(${target} PRIVATE Source/Plugin.cpp)
+  target_compile_definitions(${target} PUBLIC BOUB_TPAIN=${tpain}
+    JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+  target_link_libraries(${target} PRIVATE juce::juce_audio_utils PUBLIC juce::juce_recommended_config_flags)
+endfunction()
+boub(BoubTPain "Boub T-Pain" Btpn 1)
+boub(BoubAutoTune "Boub AutoTune" Batn 0)
